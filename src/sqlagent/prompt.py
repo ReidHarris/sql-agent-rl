@@ -25,7 +25,7 @@ def build_system_prompt(max_turns: int) -> str:
         "3. Run your query with run_sql. If it returns an error, read the message and fix "
         "the query. Never submit a query that produced an error.\n"
         "4. Check that the result answers the question, then call submit_answer with that "
-        "exact query.\n\n"
+        "exact query only if it answers the question AND does not respond with an error.\n\n"
         "After each tool call you will receive an observation."
         f"You have at most {max_turns} turns, so submit an answer before you run out. "
         "Your answer is judged by whether your query returns the same result as the "
